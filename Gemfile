@@ -36,6 +36,7 @@ gem 'selenium-webdriver'
 gem 'bigdecimal'
 gem 'mutex_m'
 gem 'benchmark' if RUBY_VERSION >= '3.5'
+gem 'tsort' if RUBY_VERSION >= '4.1'
 
 rails_version = ENV['RAILS_VERSION'] || '∞'
 
