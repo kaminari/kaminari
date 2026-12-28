@@ -164,6 +164,15 @@ class PaginatableArrayTest < ActiveSupport::TestCase
       assert_equal 3, @array.page(1).padding(25).total_pages
     end
 
+    test 'padding twice accumulates like a single padding' do
+      arr = @array.page(1).per(5).padding(2).padding(3)
+
+      assert_equal 5, arr.count
+      assert_equal 6, arr.first
+      assert_equal 1, arr.current_page
+      assert_equal 19, arr.total_pages
+    end
+
     test 'Negative padding' do
       assert_raise(ArgumentError) { @array.page(1).per(5).padding(-1) }
     end

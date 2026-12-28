@@ -311,6 +311,15 @@ if defined? ActiveRecord
             assert_equal 'user006', relation.first.name
           end
 
+          test 'padding twice accumulates like a single padding' do
+            relation = model_class.page(1).per(5).padding(2).padding(3)
+
+            assert_equal 5, relation.count
+            assert_equal 'user006', relation.first.name
+            assert_equal 1, relation.current_page
+            assert_equal 19, relation.total_pages
+          end
+
           test 'Negative padding' do
             assert_raise(ArgumentError) { model_class.page(1).per(5).padding(-1) }
           end
