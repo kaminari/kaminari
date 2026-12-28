@@ -30,7 +30,10 @@ module Kaminari
     def padding(num)
       num = num.to_i
       raise ArgumentError, "padding must not be negative" if num < 0
-      offset(offset_value + num).tap {|scope| scope.instance_variable_set :@_padding, num }
+      # Chained padding calls accumulate in the offset, so the recorded
+      # padding must accumulate too for total_pages/current_page to agree
+      total_padding = ((defined?(@_padding) && @_padding) || 0) + num
+      offset(offset_value + num).tap {|scope| scope.instance_variable_set :@_padding, total_padding }
     end
 
     # Total number of pages
